@@ -106,7 +106,8 @@ func readFile(path string) (fleet.Settings, error) {
 	return settings, nil
 }
 
-// Save writes one plug's file under dir, creating dir when it is missing.
+// Save writes one plug's file under dir, creating dir when it is missing,
+// by its mode its owner's alone.
 // A serial that cannot be a file's name in dir is ErrInvalidFile, and
 // nothing is made.
 func Save(dir, serial string, settings fleet.Settings) error {
@@ -115,7 +116,7 @@ func Save(dir, serial string, settings fleet.Settings) error {
 		return err
 	}
 
-	if err = os.MkdirAll(dir, filesystem.DirPermissionsDefault); err != nil {
+	if err = os.MkdirAll(dir, filesystem.DirPermissionsPrivate); err != nil {
 		return fmt.Errorf("%w: creating %s: %w", fault.ErrWriteFailure, dir, err)
 	}
 
