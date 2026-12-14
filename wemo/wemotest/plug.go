@@ -69,6 +69,11 @@ type Plug struct {
 	// Dead makes the plug hang up on the first ConnectHomeNetwork without
 	// answering it: a plug that took nothing, as opposed to one that left.
 	Dead bool
+	// Gone makes the plug hang up on every request without a word: one that
+	// was there and answers no more. Leaves and Dead set it. The plug keeps
+	// its address: one closed gives its port up, and the system may hand
+	// that port to the next server started.
+	Gone bool
 	// Faults makes the plug answer an action, "service.Action", with a
 	// fault of that code under a 500; Garbled, with what is no SOAP.
 	Faults  map[string]string
@@ -98,7 +103,6 @@ type Plug struct {
 	undelivered []error
 
 	statusAt int
-	gone     bool
 	subs     map[string]*subscription
 	nextSID  int
 }
@@ -184,7 +188,7 @@ func state(powered bool) string {
 
 func (p *Plug) handle(writer http.ResponseWriter, req *http.Request) {
 	p.mu.Lock()
-	gone := p.gone
+	gone := p.Gone
 	p.mu.Unlock()
 
 	if gone {
@@ -370,14 +374,14 @@ func (p *Plug) dispatch(service, action string, args map[string]string) ([][2]st
 			"Transition|11|91|UNKNOW/AES,\nCafe|1|40|OPEN/NONE,\n"}}, "", http.StatusOK
 	case "WiFiSetup.ConnectHomeNetwork":
 		if p.Dead {
-			p.gone = true
+			p.Gone = true
 
 			return nil, "", hangUp
 		}
 
 		p.Connects = append(p.Connects, args)
 		if p.Leaves {
-			p.gone = true
+			p.Gone = true
 		}
 
 		return [][2]string{{"PairingStatus", "Connecting"}}, "", http.StatusOK

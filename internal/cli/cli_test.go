@@ -292,11 +292,14 @@ func TestDiscovery(t *testing.T) {
 	hall, kitchen, gone := wemotest.New(), wemotest.New(), wemotest.New()
 	t.Cleanup(hall.Close)
 	t.Cleanup(kitchen.Close)
+	t.Cleanup(gone.Close)
 
 	hall.FriendlyName = "Hall"
 
-	// A plug that was advertised and answers no more.
-	gone.Close()
+	// A plug that was advertised and answers no more. It is not closed: the
+	// port it would give up could be the next plug's, another test's, and
+	// the search would describe that one.
+	gone.Gone = true
 
 	// A network is one run's: its links are closed with the run's Browser.
 	network := func() ssdp.Network { return advertised(kitchen, hall, gone) }
