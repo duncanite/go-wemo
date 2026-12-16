@@ -244,9 +244,12 @@ func TestSurveyFailures(t *testing.T) {
 	nameless.Extra = "<serialNumber></serialNumber>"
 
 	gone := wemotest.New()
+	t.Cleanup(gone.Close)
+
 	unread := opened(t, gone)
 
-	gone.Close()
+	// Not closed: the port it would give up could be the next plug's.
+	gone.Gone = true
 
 	sound := wemotest.New()
 	t.Cleanup(sound.Close)
