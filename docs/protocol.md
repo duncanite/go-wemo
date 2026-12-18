@@ -157,8 +157,8 @@ outbound costs the plug nothing a LAN controller uses.
   Firmware](https://github.com/pywemo/pywemo/wiki/WeMo-Firmware) for `UpdateFirmware`.
 - [Belkin, Wemo Support Ending](https://www.belkin.com/support-article/?articleNum=335419):
   the date and the scope of the shutdown, the device list.
-- [Belkin WeMo Switch Communications Analysis](https://www.scip.ch/en/?labs.20160218=),
-  scip AG, 2016: the API on TCP 8443 and its authentication.
+- [Belkin WeMo Switch Communications Analysis](https://web.archive.org/web/20260208180225/https://www.scip.ch/en/?labs.20160218),
+  scip AG, 2016: the API at `api.xbcs.net` and its authentication.
 - [Can Allowlists Capture the Variability of Home IoT Device Network Behavior?](https://doi.org/10.1109/EuroSP60621.2024.00015),
   EuroS&P 2024: the move to `deviceapis.xwemo.com` after a firmware update.
 - [Dibby Wemo Manager](https://github.com/K0rb3nD4ll4S/dibby-wemo-manager): the claim that
