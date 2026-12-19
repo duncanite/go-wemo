@@ -1,0 +1,13 @@
+description: "A Go library and command for Wi-Fi Wemo plugs and switches on the LAN, with no cloud: SSDP discovery, control and state over SOAP, UPnP events, and the setup of a factory-reset plug"
+topics:
+  - belkin
+  - cli
+  - go
+  - golang
+  - home-automation
+  - local-control
+  - smart-home
+  - smart-plug
+  - ssdp
+  - upnp
+  - wemo
