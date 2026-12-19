@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/forkcloser/xos"
+	"go.farcloser.world/xos"
 
 	"github.com/duncanite/go-wemo/internal/cli"
 	"github.com/duncanite/go-wemo/internal/files"
