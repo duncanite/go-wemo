@@ -74,22 +74,24 @@ golangci:
           main:
             # What wemo is built on: the UPnP library, for the library and
             # the command; the YAML parser, for the fleet's settings; the
-            # house application toolkit, the CLI framework and xos, for the
-            # command and its files. Everything else stays the baseline's
-            # $gostd.
+            # house application toolkit, the CLI framework, xhttp, xos and
+            # filesystem, for the command, its transport and its files.
+            # Everything else stays the baseline's $gostd.
             allow:
               - github.com/forkcloser/go-upnp
               - github.com/mycophonic/primordium
-              - github.com/forkcloser/xos
+              - go.farcloser.world/xhttp
+              - go.farcloser.world/filesystem
+              - go.farcloser.world/xos
               - github.com/alecthomas/kong
               - go.yaml.in/yaml/v4
       forbidigo:
         forbid:
           # A file is opened, read, listed or stat'ed through xos, whose
           # handles let another process rename or remove it on Windows; a
-          # write goes through primordium's atomic WriteFile.
+          # write goes through filesystem's atomic WriteFile.
           - pattern: '^os\.(Open|OpenFile|Create|CreateTemp|ReadFile|WriteFile|ReadDir|Rename|Stat)$'
-            msg: "open files through github.com/forkcloser/xos, write them through primordium's filesystem.WriteFile"
+            msg: "open files through go.farcloser.world/xos, write them through go.farcloser.world/filesystem's WriteFile"
       wrapcheck:
         # The module's own packages wrap every error with its context at
         # the call that failed; the command re-wrapping each one would

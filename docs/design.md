@@ -31,9 +31,9 @@ actions, events and SSDP, is [go-upnp](https://github.com/forkcloser/go-upnp)'s.
   `Format` are the settings from and to YAML. Unreachable is never forgotten: finding
   plugs is best effort. The plug has no action to read the auto-update switch back, so a
   plan says what it will send rather than whether it holds. It reads and writes no file.
-- `cmd/wemo` and `internal/cli`: the command, kong under primordium's process setup, logger
-  and transport. It opens the host's SSDP, through go-upnp's `ssdp`, and lends it to the
-  library.
+- `cmd/wemo` and `internal/cli`: the command, kong under primordium's process setup and
+  logger, on xhttp's transport. It opens the host's SSDP, through go-upnp's `ssdp`, and
+  lends it to the library.
 - `internal/terminal`: text printed so that a terminal shows it and obeys none of it,
   for the command and for a plan's lines.
 - `internal/files`: the fleet's settings as files, for the command: one YAML file per

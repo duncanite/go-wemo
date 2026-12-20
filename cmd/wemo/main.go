@@ -9,7 +9,7 @@ import (
 
 	"github.com/mycophonic/primordium/app"
 	"github.com/mycophonic/primordium/app/shutdown"
-	"github.com/mycophonic/primordium/network"
+	"go.farcloser.world/xhttp"
 
 	"github.com/duncanite/go-wemo/internal/cli"
 )
@@ -20,12 +20,11 @@ const requestTimeout = 15 * time.Second
 
 func main() {
 	app.Main(&app.Options{Name: "wemo"}, func(ctx context.Context) error {
-		// The plugs speak plain HTTP; the transport is primordium's for
-		// its dialer and its logging, TLS never comes into it.
+		// The plugs speak plain HTTP and nothing else.
 		// A plug's redirect is not followed: it would send a request,
 		// its arguments with it, wherever the plug points.
 		client := &http.Client{
-			Transport:     network.NewTransport(),
+			Transport:     xhttp.NewTransport(xhttp.Config{Cleartext: true}),
 			Timeout:       requestTimeout,
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		}

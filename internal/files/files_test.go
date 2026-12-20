@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/forkcloser/xos"
-	"github.com/mycophonic/primordium/filesystem"
+	"go.farcloser.world/filesystem"
+	"go.farcloser.world/xos"
 
 	"github.com/duncanite/go-wemo/fleet"
 	"github.com/duncanite/go-wemo/internal/files"
@@ -20,7 +20,7 @@ const serial = "221234K0100001"
 func write(t *testing.T, path, text string) {
 	t.Helper()
 
-	if err := filesystem.WriteFile(path, []byte(text), filesystem.FilePermissionsDefault); err != nil {
+	if err := filesystem.WriteFile(path, []byte(text), 0o644); err != nil {
 		t.Fatal(err)
 	}
 }

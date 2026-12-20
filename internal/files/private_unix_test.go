@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/forkcloser/xos"
+	"go.farcloser.world/xos"
 
 	"github.com/duncanite/go-wemo/fleet"
 	"github.com/duncanite/go-wemo/internal/files"

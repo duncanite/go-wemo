@@ -11,12 +11,19 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/forkcloser/xos"
 	"github.com/mycophonic/primordium/fault"
-	"github.com/mycophonic/primordium/filesystem"
-	"github.com/mycophonic/primordium/filesystem/pathcheck"
+	"go.farcloser.world/filesystem"
+	"go.farcloser.world/filesystem/pathcheck"
+	"go.farcloser.world/xos"
 
 	"github.com/duncanite/go-wemo/fleet"
+)
+
+// The modes Save makes with, before the umask: a directory that is its
+// owner's alone, and in it a file whoever enters may read.
+const (
+	dirMode  = 0o700
+	fileMode = 0o644
 )
 
 // Extension is the one the files carry; a file without it is not a
@@ -116,7 +123,7 @@ func Save(dir, serial string, settings fleet.Settings) error {
 		return err
 	}
 
-	if err = os.MkdirAll(dir, filesystem.DirPermissionsPrivate); err != nil {
+	if err = os.MkdirAll(dir, dirMode); err != nil {
 		return fmt.Errorf("%w: creating %s: %w", fault.ErrWriteFailure, dir, err)
 	}
 
@@ -126,7 +133,7 @@ func Save(dir, serial string, settings fleet.Settings) error {
 	}
 
 	path := filepath.Join(dir, name)
-	if err = filesystem.WriteFile(path, data, filesystem.FilePermissionsDefault); err != nil {
+	if err = filesystem.WriteFile(path, data, fileMode); err != nil {
 		return fmt.Errorf("%w: writing %s: %w", fault.ErrWriteFailure, path, err)
 	}
 
