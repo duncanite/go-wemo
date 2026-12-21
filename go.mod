@@ -7,7 +7,7 @@ require (
 	github.com/forkcloser/go-upnp v0.0.0-20261219212231-d2e059d8c2e9
 	github.com/mycophonic/primordium v0.15.2-0.20261220031049-65e3ae951910
 	go.farcloser.world/filesystem v0.0.0-20261219205646-f9554e278a01
-	go.farcloser.world/xhttp v0.0.0-20261220000427-34da558d8f3a
+	go.farcloser.world/xhttp v0.0.0-20261220224327-a73a20089c1a
 	go.farcloser.world/xos v1.0.0-rc.1.0.20261219211101-e1e11aa9e593
 	go.yaml.in/yaml/v4 v4.0.0
 )
