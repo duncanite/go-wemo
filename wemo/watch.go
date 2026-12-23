@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	upnp "github.com/forkcloser/go-upnp"
+	upnp "go.farcloser.world/upnp"
 )
 
 // How long whoever connects to the listener is given: a plug has

@@ -21,7 +21,7 @@ import (
 	"strconv"
 	"strings"
 
-	upnp "github.com/forkcloser/go-upnp"
+	upnp "go.farcloser.world/upnp"
 )
 
 // The errors a Plug hands back, to test with errors.Is.

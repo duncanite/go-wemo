@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/forkcloser/go-upnp/ssdp/ssdptest"
+	"go.farcloser.world/upnp/ssdp/ssdptest"
 
 	"github.com/duncanite/go-wemo/internal/cli"
 	"github.com/duncanite/go-wemo/wemo/wemotest"

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	upnp "github.com/forkcloser/go-upnp"
+	upnp "go.farcloser.world/upnp"
 )
 
 // SetupHost is where a plug in setup mode sits on its own access point.

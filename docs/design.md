@@ -9,7 +9,7 @@ exercised against the real plugs.
 ## Shape
 
 The plug, the plugs as files on top of it, and the command. UPnP itself, descriptions,
-actions, events and SSDP, is [go-upnp](https://github.com/forkcloser/go-upnp)'s.
+actions, events and SSDP, is [go-upnp](https://github.com/duncanite/go-upnp)'s.
 
 - `wemo`: the plug. `Open` takes an address, a URL, a host with its port, or a bare host
   probed through the ports a Wemo drifts among after a reboot, and the HTTP client every

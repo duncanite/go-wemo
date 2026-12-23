@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	upnp "github.com/forkcloser/go-upnp"
+	upnp "go.farcloser.world/upnp"
 )
 
 // binaryState is the variable the switch is, in an answer and in an event.
