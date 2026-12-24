@@ -25,7 +25,7 @@ just wemo describe 192.0.2.10 -s basicevent   # every action the plug declares
 [docs/protocol.md](docs/protocol.md) is what a plug speaks, on the LAN and toward the cloud,
 with ports, hosts, sources, and what one plug answered.
 
-The library is `wemo`, the plug, over [go-upnp](https://github.com/forkcloser/go-upnp),
+The library is `wemo`, the plug, over [go-upnp](https://github.com/duncanite/go-upnp),
 and `fleet`, which keeps plugs as their settings say, for a reconciler to wire: read,
 compared, applied and read back, by serial. The library opens no socket to find a plug,
 and reads and writes no file: it says what a plug looks like on the network, searches

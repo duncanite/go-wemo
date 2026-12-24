@@ -16,9 +16,9 @@ import (
 	"time"
 
 	"github.com/alecthomas/kong"
-	upnp "github.com/forkcloser/go-upnp"
-	"github.com/forkcloser/go-upnp/ssdp"
 	"github.com/mycophonic/primordium/fault"
+	upnp "go.farcloser.world/upnp"
+	"go.farcloser.world/upnp/ssdp"
 
 	"github.com/duncanite/go-wemo/internal/terminal"
 	"github.com/duncanite/go-wemo/wemo"

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	upnp "github.com/forkcloser/go-upnp"
+	upnp "go.farcloser.world/upnp"
 
 	"github.com/duncanite/go-wemo/wemo"
 	"github.com/duncanite/go-wemo/wemo/wemotest"
