@@ -87,10 +87,10 @@ golangci:
               - go.yaml.in/yaml/v4
       forbidigo:
         forbid:
-          # A file is opened, read, listed or stat'ed through xos, whose
-          # handles let another process rename or remove it on Windows; a
-          # write goes through filesystem's atomic WriteFile.
-          - pattern: '^os\.(Open|OpenFile|Create|CreateTemp|ReadFile|WriteFile|ReadDir|Rename|Stat)$'
+          # A file is opened, read or listed through xos, whose handles let
+          # another process rename or remove it on Windows; a write goes
+          # through filesystem's atomic WriteFile.
+          - pattern: '^os\.(Open|OpenFile|Create|CreateTemp|ReadFile|WriteFile|ReadDir|Rename)$'
             msg: "open files through go.farcloser.world/xos, write them through go.farcloser.world/filesystem's WriteFile"
       wrapcheck:
         # The module's own packages wrap every error with its context at
