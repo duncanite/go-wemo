@@ -3,10 +3,9 @@
 package files_test
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
-
-	"go.farcloser.world/xos"
 
 	"github.com/duncanite/go-wemo/fleet"
 	"github.com/duncanite/go-wemo/internal/files"
@@ -26,7 +25,7 @@ func TestSaveMakesWhatIsItsOwnersAlone(t *testing.T) {
 	}
 
 	for _, path := range []string{onTheWay, dir} {
-		info, err := xos.Stat(path)
+		info, err := os.Stat(path)
 		if err != nil {
 			t.Fatal(err)
 		}

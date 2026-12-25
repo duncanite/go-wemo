@@ -165,7 +165,7 @@ func Dump(dir string, found map[string]fleet.Found, force bool) ([]string, error
 		path := filepath.Join(dir, name)
 
 		if !force {
-			_, err = xos.Stat(path)
+			_, err = os.Stat(path)
 
 			switch {
 			case err == nil:
