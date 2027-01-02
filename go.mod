@@ -8,7 +8,7 @@ require (
 	go.farcloser.world/filesystem v0.2.0
 	go.farcloser.world/upnp v0.0.0-20261229100043-cc00194b308a
 	go.farcloser.world/xhttp v0.2.0
-	go.farcloser.world/xos v1.0.0-rc.3
+	go.farcloser.world/xos v1.0.0-rc.4
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
